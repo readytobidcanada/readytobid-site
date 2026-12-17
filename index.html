@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ReadyToBid · Find and win federal government contracts</title>
+<meta name="description" content="ReadyToBid finds open federal and defence tenders that fit your small Canadian business, with a clear bid or no-bid call on each.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%2314233c'/%3E%3Cpath d='M17 9h23l9 9v37H17z' fill='none' stroke='%23f8f7f3' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M40 9v9h9' fill='none' stroke='%23f8f7f3' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M24 36l6 6 11-13' fill='none' stroke='%23d9a3a9' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Refined advisory style: serif headings, navy ink, muted crimson accents, fine rules. */
+:root {
+  --paper: #f8f7f3;
+  --sheet: #ffffff;
+  --ink: #14233c;
+  --ink-soft: #5b6779;
+  --rule: #dddbd4;
+  --stamp: #a3263a;
+  --ok: #2f6b4f;
+  --font-display: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0f1a2e;
+    --sheet: #162540;
+    --ink: #e6ebf3;
+    --ink-soft: #a3afc4;
+    --rule: #2c3a57;
+    --stamp: #d9a3a9;
+    --ok: #8cc7a6;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0f1a2e;
+  --sheet: #162540;
+  --ink: #e6ebf3;
+  --ink-soft: #a3afc4;
+  --rule: #2c3a57;
+  --stamp: #d9a3a9;
+  --ok: #8cc7a6;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.6;
+}
+a { color: var(--ink); }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--stamp); outline-offset: 3px; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; line-height: 1.12; font-weight: 500; }
+h1 { font-size: clamp(2.3rem, 5vw, 3.7rem); letter-spacing: -0.015em; }
+h1 em, h2 em { color: var(--stamp); }
+h2 { font-size: clamp(1.75rem, 3vw, 2.4rem); letter-spacing: -0.01em; }
+h3 { font-size: 1.25rem; font-weight: 600; }
+p { margin: 0; max-width: 62ch; }
+.mono { font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.02em; font-variant-numeric: tabular-nums; }
+
+/* top bar */
+.bar { border-bottom: 1px solid var(--rule); }
+.bar .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-top: 18px; padding-bottom: 18px; flex-wrap: wrap; }
+.logo { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-display); font-weight: 500; font-size: 1.5rem; letter-spacing: -0.01em; text-decoration: none; line-height: 1; }
+.logo em { color: var(--stamp); }
+.logo svg { flex: none; }
+.bar nav { display: flex; gap: 20px; flex-wrap: wrap; }
+.bar nav a { text-decoration: none; color: var(--ink-soft); font-weight: 500; font-size: 0.95rem; }
+.bar nav a:hover { color: var(--ink); }
+
+/* hero */
+.hero .wrap { display: grid; grid-template-columns: 1.15fr 1fr; gap: 56px; padding-top: 64px; padding-bottom: 72px; align-items: center; }
+.hero .lede { margin-top: 22px; font-size: 1.15rem; color: var(--ink-soft); }
+.cta-row { display: flex; gap: 14px; margin-top: 32px; flex-wrap: wrap; align-items: center; }
+.btn {
+  display: inline-block; font-family: var(--font-body); font-weight: 600;
+  font-size: 0.98rem; padding: 13px 22px; text-decoration: none; border: 1.5px solid var(--ink); border-radius: 3px;
+  background: var(--ink); color: var(--paper); transition: background-color .15s ease, color .15s ease;
+}
+.btn:hover { background: var(--stamp); border-color: var(--stamp); color: #fff; }
+.btn.ghost { background: transparent; color: var(--ink); }
+.btn.ghost:hover { background: transparent; color: var(--stamp); border-color: var(--stamp); }
+.fine { font-size: 0.9rem; color: var(--ink-soft); }
+
+/* notice stack */
+.stack { position: relative; min-height: 590px; }
+.notice {
+  position: absolute; left: 0; right: 0; background: var(--sheet); border: 1px solid var(--rule);
+  padding: 20px 22px 22px; box-shadow: 0 18px 36px -24px rgba(20,35,60,.35); border-radius: 3px;
+}
+.notice .ref { color: var(--ink-soft); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.notice h3 { margin-top: 10px; font-size: 1.08rem; }
+.notice dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; margin: 14px 0 0; font-size: 0.9rem; }
+.notice dt { color: var(--ink-soft); }
+.notice dd { margin: 0; font-variant-numeric: tabular-nums; }
+.n1 { top: 0; }
+.n2 { top: 198px; transform: translateX(22px); }
+.n3 { top: 396px; transform: translateX(44px); }
+.stamp {
+  position: absolute; right: 18px; bottom: 18px; font-family: var(--font-body); font-weight: 600;
+  font-size: 0.72rem; letter-spacing: 0.14em; padding: 4px 10px; border-radius: 2px;
+  border: 1px solid currentColor; color: var(--stamp);
+  animation: stamp .6s ease both;
+}
+.stamp.go { color: var(--ok); }
+.n1 .stamp { animation-delay: .5s; }
+.n2 .stamp { animation-delay: .85s; }
+.n3 .stamp { animation-delay: 1.2s; }
+@keyframes stamp { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .stamp { animation: none; } .btn { transition: none; } }
+.stack-label { position: absolute; bottom: -34px; left: 0; color: var(--ink-soft); }
+
+/* sections */
+section.band { border-top: 1px solid var(--rule); padding: 72px 0; }
+.kicker { color: var(--stamp); text-transform: uppercase; letter-spacing: 0.16em; font-size: 0.72rem; font-weight: 600; display: block; margin-bottom: 14px; }
+.facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-top: 36px; border-top: 1px solid var(--ink); }
+.fact { padding: 22px 22px 0 0; }
+.fact + .fact { padding-left: 22px; border-left: 1px solid var(--rule); }
+.fact strong { display: block; font-family: var(--font-display); font-size: 2.2rem; font-weight: 500; line-height: 1.1; margin-bottom: 8px; font-variant-numeric: tabular-nums; }
+.fact p { color: var(--ink-soft); font-size: 0.95rem; }
+.fact a { color: var(--ink-soft); }
+
+.steps { list-style: none; padding: 0; margin: 36px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; counter-reset: s; }
+.steps li { border-top: 1px solid var(--ink); padding-top: 18px; counter-increment: s; }
+.steps li::before { content: "Step " counter(s); font-family: var(--font-display); font-style: italic; font-size: 1.05rem; color: var(--stamp); display: block; margin-bottom: 8px; }
+.steps p { margin-top: 8px; color: var(--ink-soft); font-size: 0.97rem; }
+
+/* sample table */
+.table-wrap { overflow-x: auto; margin-top: 32px; background: var(--sheet); border: 1px solid var(--rule); }
+table { border-collapse: collapse; width: 100%; min-width: 720px; font-size: 0.92rem; }
+th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font-family: var(--font-mono); font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: var(--ink-soft); }
+td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pill { display: inline-block; font-family: var(--font-body); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.1em; padding: 2px 8px; border-radius: 2px; border: 1px solid currentColor; white-space: nowrap; }
+.pill.bid { color: var(--ok); }
+.pill.maybe { color: var(--ink-soft); }
+.pill.no { color: var(--stamp); }
+.caption { margin-top: 12px; }
+
+/* pricing */
+.prices { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 36px; }
+.price { background: var(--sheet); border: 1px solid var(--rule); border-radius: 3px; padding: 24px; display: flex; flex-direction: column; gap: 12px; }
+.price.lead { border-color: var(--ink); border-top: 3px solid var(--stamp); box-shadow: 0 18px 36px -26px rgba(20,35,60,.45); }
+.price .amt { font-family: var(--font-display); font-size: 2.4rem; font-weight: 500; line-height: 1; font-variant-numeric: tabular-nums; }
+.price .amt small { font-family: var(--font-body); font-size: 0.9rem; font-weight: 500; color: var(--ink-soft); }
+.price .was { text-decoration: line-through; color: var(--ink-soft); font-size: 0.9rem; }
+.price ul { margin: 0; padding-left: 18px; color: var(--ink-soft); font-size: 0.93rem; }
+.price .btn { margin-top: auto; text-align: center; font-size: 0.95rem; padding: 11px 14px; }
+
+.guarantee { display: grid; grid-template-columns: auto 1fr; gap: 28px; align-items: center; }
+.seal { width: 140px; height: 140px; border: 1.5px solid var(--ink); outline: 1px solid var(--stamp); outline-offset: -8px; border-radius: 50%; display: grid; place-items: center; text-align: center; color: var(--ink); font-family: var(--font-body); font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; line-height: 1.5; font-size: 0.66rem; padding: 26px; }
+
+/* faq */
+.faq { margin-top: 28px; border-top: 1px solid var(--ink); }
+details { border-bottom: 1px solid var(--rule); padding: 16px 0; }
+summary { cursor: pointer; font-weight: 600; font-size: 1.05rem; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; font-family: var(--font-body); font-weight: 400; color: var(--stamp); }
+details[open] summary::after { content: "–"; }
+details p { margin-top: 10px; color: var(--ink-soft); }
+
+.contact { background: var(--ink); color: var(--paper); }
+.contact a { color: var(--paper); }
+.contact .wrap { display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; align-items: end; }
+.contact h2 { color: var(--paper); }
+.contact p { color: color-mix(in srgb, var(--paper) 78%, var(--ink)); margin-top: 14px; }
+.contact .btn { background: var(--paper); color: var(--ink); border-color: var(--paper); }
+.contact .btn:hover { background: #d9a3a9; border-color: #d9a3a9; color: var(--ink); }
+.contact .btn.ghost:hover { color: #d9a3a9; border-color: #d9a3a9; }
+.contact .btn.ghost { background: transparent; color: var(--paper); }
+.contact .email { font-family: var(--font-body); font-size: 1rem; letter-spacing: 0.02em; margin-top: 12px; display: block; word-break: break-all; }
+footer { padding: 26px 0 40px; color: var(--ink-soft); font-size: 0.85rem; }
+footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+@media (max-width: 900px) {
+  .hero .wrap { grid-template-columns: 1fr; gap: 40px; }
+  .prices { grid-template-columns: repeat(2, 1fr); }
+  .contact .wrap { grid-template-columns: 1fr; }
+}
+@media (max-width: 620px) {
+  .facts, .steps { grid-template-columns: 1fr; }
+  .fact + .fact { padding-left: 0; border-left: 0; border-top: 1px solid var(--rule); }
+  .prices { grid-template-columns: 1fr; }
+  .guarantee { grid-template-columns: 1fr; }
+  .stack { min-height: 0; display: grid; gap: 14px; }
+  .notice { position: relative; top: auto; }
+  .n2, .n3 { transform: none; }
+  .stamp { position: static; display: inline-block; margin-top: 14px; }
+  .stack-label { position: static; }
+  .bar nav { display: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="ReadyToBid home"><svg width="22" height="27" viewBox="0 0 132 160" aria-hidden="true"><path d="M10 6 H92 L122 36 V154 H10 Z" fill="none" stroke="currentColor" stroke-width="9" stroke-linejoin="round"/><path d="M92 6 V36 H122" fill="none" stroke="currentColor" stroke-width="9" stroke-linejoin="round"/><path d="M36 94 L58 116 L98 68" fill="none" stroke="var(--stamp)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Ready<em>to</em>Bid</span></a>
+    <nav aria-label="Sections">
+      <a href="#how">How it works</a>
+      <a href="#report">The report</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">Questions</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="kicker mono">For Canadian small businesses</span>
+        <h1>Ottawa wants to buy from small businesses. We find the contracts <em>you</em> can win.</h1>
+        <p class="lede">Federal departments post thousands of tenders a year. Most small firms never see the right ones, or can't tell which are worth the effort. Send us five answers about your business and in three business days you'll have a shortlist of open federal tenders that fit, with a clear bid or no-bid call on each.</p>
+        <div class="cta-row">
+          <a class="btn" href="#pricing" data-pay="report">Get my Bid Finder Report: $99</a>
+          <a class="btn ghost" href="#report">See a sample</a>
+        </div>
+        <p class="fine" style="margin-top:14px">Launch price for the first 5 clients. If we can't find 5 good fits, you pay nothing.</p>
+      </div>
+
+      <div class="stack" aria-label="Illustrative example of tenders from a report">
+        <article class="notice n1">
+          <div class="ref mono"><span>Ref. EXAMPLE-26-0412</span><span>Closes 2027-01-20 14:00 ET</span></div>
+          <h3>Cybersecurity vulnerability assessment services</h3>
+          <dl><dt>Region</dt><dd>Ontario (NCR)</dd><dt>Est. value</dt><dd>$85,000</dd><dt>Security</dt><dd>Reliability status</dd></dl>
+          <span class="stamp go">BID</span>
+        </article>
+        <article class="notice n2">
+          <div class="ref mono"><span>Ref. EXAMPLE-26-0388</span><span>Closes 2027-01-14 14:00 ET</span></div>
+          <h3>Precision-machined aluminum brackets, qty 1,200</h3>
+          <dl><dt>Region</dt><dd>Delivery to Halifax, NS</dd><dt>Est. value</dt><dd>$140,000</dd><dt>Note</dt><dd>Controlled goods registration needed</dd></dl>
+          <span class="stamp">NO BID</span>
+        </article>
+        <article class="notice n3">
+          <div class="ref mono"><span>Ref. EXAMPLE-26-0451</span><span>Closes 2027-01-27 14:00 ET</span></div>
+          <h3>Bilingual workplace training, 6 sessions</h3>
+          <dl><dt>Region</dt><dd>Ontario, remote delivery</dd><dt>Est. value</dt><dd>$32,000</dd><dt>Scoring</dt><dd>Best value, 70% technical</dd></dl>
+          <span class="stamp go">BID</span>
+        </article>
+        <span class="stack-label mono">Illustrative example, not live tenders</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <span class="kicker mono">Why now</span>
+      <h2>The door to federal work is opening wider for small firms.</h2>
+      <div class="facts">
+        <div class="fact"><strong>July 2026</strong><p>Ottawa launched the <a href="https://www.canada.ca/en/public-services-procurement/news/2026/07/public-services-and-procurement-canada-launches-new-small-business-procurement-program-measures-to-modernize-federal-contracting-and-boost-access-f.html">Small Business Procurement Program</a> to make federal buying easier for small Canadian businesses.</p></div>
+        <div class="fact"><strong>$5.1B+</strong><p>The new <a href="https://gowlingwlg.com/en-gb/insights-resources/articles/2026/ottawa-moves-to-rewire-the-country-defence-economy">Defence Industrial Strategy</a> aims to grow defence revenue for Canadian small and medium businesses by more than this amount.</p></div>
+        <div class="fact"><strong>$25k / $40k</strong><p>Federal purchases above $25,000 in goods or $40,000 in services are <a href="https://www.canada.ca/en/public-services-procurement/services/acquisitions/support-for-businesses/understand-procurement-process/mythbusting.html">posted publicly</a>, so plenty of contracts are within reach of a small team.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="how">
+    <div class="wrap">
+      <span class="kicker mono">How it works</span>
+      <h2>Three business days, start to finish.</h2>
+      <ol class="steps">
+        <li><h3>Tell us about your business</h3><p>A five-question form: what you sell, where you deliver, the biggest job you could take on, your team size and any security clearances.</p></li>
+        <li><h3>We search and sift</h3><p>We go through every open federal tender on CanadaBuys, read the requirements of the likely ones, and score each for fit.</p></li>
+        <li><h3>You get a shortlist you can act on</h3><p>A short report with 5 to 10 matches, deadlines, values, a bid or no-bid call, and a checklist for getting registered to bid.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band" id="report">
+    <div class="wrap">
+      <span class="kicker mono">What's in the report</span>
+      <h2>Every match comes with a straight answer.</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Tender</th><th>Buyer</th><th>Closes</th><th>Est. value</th><th>Call</th><th>Why</th></tr></thead>
+          <tbody>
+            <tr><td>Cybersecurity vulnerability assessment</td><td>A federal department, NCR</td><td class="num">Jan 20</td><td class="num">$85,000</td><td><span class="pill bid">BID</span></td><td>Matches your services and team size. Two staff already hold reliability status.</td></tr>
+            <tr><td>Cloud migration advisory services</td><td>A federal agency, Ontario</td><td class="num">Jan 22</td><td class="num">$210,000</td><td><span class="pill maybe">MAYBE</span></td><td>Good fit, but it asks for three similar projects. Bid only if you can show them.</td></tr>
+            <tr><td>IT help desk support, 24/7</td><td>A federal department, national</td><td class="num">Jan 14</td><td class="num">$1.4M</td><td><span class="pill no">NO BID</span></td><td>Needs round-the-clock staffing beyond your capacity. Watch for subcontracting with the winner.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="caption fine">Illustrative example for an Ontario IT consulting firm. Your report uses real open tenders matched to your business.</p>
+    </div>
+  </section>
+
+  <section class="band" id="pricing">
+    <div class="wrap">
+      <span class="kicker mono">Pricing in CAD</span>
+      <h2>Flat fees. No success fees, ever.</h2>
+      <div class="prices">
+        <div class="price lead">
+          <h3>Bid Finder Report</h3>
+          <div><span class="amt">$99</span> <span class="was">$149</span></div>
+          <ul><li>5 to 10 matched open tenders</li><li>Bid / no-bid call on each</li><li>Your product codes and a registration checklist</li><li>Ready in 3 business days</li></ul>
+          <a class="btn" href="#contact" data-pay="report">Order the report</a>
+        </div>
+        <div class="price">
+          <h3>Supplier Setup Session</h3>
+          <div><span class="amt">$349</span></div>
+          <ul><li>75-minute guided screen share</li><li>You register on SAP Ariba and CanadaBuys, with us guiding</li><li>Saved searches and alerts set up</li><li>A one-page capability statement written for you</li></ul>
+          <a class="btn ghost" href="#contact" data-pay="setup">Book a session</a>
+        </div>
+        <div class="price">
+          <h3>Opportunity Watch</h3>
+          <div><span class="amt">$99<small>/month</small></span></div>
+          <ul><li>Weekly email of new matching tenders</li><li>Monthly 15-minute check-in</li><li>Cancel anytime</li></ul>
+          <a class="btn ghost" href="#contact" data-pay="watch">Start watching</a>
+        </div>
+        <div class="price">
+          <h3>Bid Pricing Review</h3>
+          <div><span class="amt">$250<small>/tender</small></span></div>
+          <ul><li>Pricing schedule and cost build-up checked</li><li>Financial requirements and taxes reviewed</li><li>Margin and cash-flow sense check before you submit</li></ul>
+          <a class="btn ghost" href="#contact" data-pay="review">Ask about a review</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap guarantee">
+      <div class="seal">5 GOOD FITS OR YOUR MONEY BACK</div>
+      <div>
+        <h2>The guarantee</h2>
+        <p style="margin-top:14px">If your Bid Finder Report doesn't contain at least five open opportunities that genuinely fit your business, we refund you in full. No forms, no argument. We can't promise you'll win a contract, and nobody honest can. We can promise you'll know exactly which ones are worth your time.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="faq">
+    <div class="wrap">
+      <span class="kicker mono">Questions</span>
+      <h2>Before you order</h2>
+      <div class="faq">
+        <details><summary>Are you part of the government?</summary><p>No. ReadyToBid is an independent service and is not affiliated with the Government of Canada. Tender information is public; we save you the time it takes to find and judge it.</p></details>
+        <details><summary>CanadaBuys sends free alerts. Why pay?</summary><p>Free alerts send every notice that matches a keyword, which can be hundreds of irrelevant ones. We read the requirements and tell you which few are worth bidding on and why.</p></details>
+        <details><summary>We're a small team. Is government work realistic?</summary><p>Yes. The federal government buys from solo operators, small firms and medium-sized businesses, and on average buys more from them than from large companies.</p></details>
+        <details><summary>Do you write the bid for us?</summary><p>We focus on finding the right tenders, getting you registered and checking your pricing. You stay in control of your bid and your accounts. We never submit anything in your name.</p></details>
+        <details><summary>Do you take a cut if we win?</summary><p>No. We charge flat fees only. Success fees on government contracts can raise legal problems for you, so we don't offer them.</p></details>
+        <details><summary>What about defence contracts?</summary><p>We include defence and security tenders when they fit. Some need controlled goods registration or security clearances, and we'll flag those clearly so you know before you commit.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="band contact" id="contact">
+    <div class="wrap">
+      <div>
+        <h2>Find out what you could bid on this month.</h2>
+        <p>Order the report and you'll get the five-question form right away. Questions first? Email us and you'll hear back within one business day.</p>
+        <span class="email" id="email-text">readytobidcanada@gmail.com</span>
+      </div>
+      <div class="cta-row" style="justify-content:flex-start">
+        <a class="btn" href="#contact" data-pay="report">Get my report: $99</a>
+        <a class="btn ghost" id="email-link" href="mailto:readytobidcanada@gmail.com">Email us</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 ReadyToBid · London, Ontario, Canada</span>
+    <span>Independent service. Not affiliated with the Government of Canada.</span>
+  </div>
+</footer>
+
+<script>
+  const CONFIG = {
+    email: "readytobidcanada@gmail.com",
+    pay: { report: "https://buy.stripe.com/4gMfZh4MK9rO7JogY8c7u00", setup: "https://buy.stripe.com/28E4gz4MK47u4xcdLWc7u01", watch: "https://buy.stripe.com/fZufZh3IGavS3t8azKc7u02", review: "" }
+  };
+  document.getElementById("email-text").textContent = CONFIG.email;
+  document.getElementById("email-link").href = "mailto:" + CONFIG.email;
+  document.querySelectorAll("[data-pay]").forEach(a => {
+    const url = CONFIG.pay[a.dataset.pay];
+    if (url) { a.href = url; a.target = "_blank"; a.rel = "noopener"; }
+  });
+</script>
+</body>
+</html>
